@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+>
+<head>
+    <title>Login</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="bg-dark-card p-8 rounded-lg shadow-lg w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-6 text-center text-neon-cyan">Login</h2>
+            <div th:if="${param.error}" class="bg-red-500 text-white p-3 rounded mb-4">
+                Invalid username or password.
+            </div>
+            <div th:if="${param.logout}" class="bg-green-500 text-white p-3 rounded mb-4">
+                You have been logged out.
+            </div>
+            <form th:action="@{/login}" method="post">
+                <div class="mb-4">
+                    <label for="username" class="block text-sm font-medium text-gray-300">Username</label>
+                    <input type="text" id="username" name="username" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue" required>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium text-gray-300">Password</label>
+                    <input type="password" id="password" name="password" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue" required>
+                </div>
+                <button type="submit" class="w-full bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neon-blue">
+                    Login
+                </button>
+            </form>
+            <p class="mt-6 text-center text-sm text-gray-400">
+                Don't have an account? <a th:href="@{/signup}" class="font-medium text-neon-cyan hover:text-cyan-300">Sign up</a>
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

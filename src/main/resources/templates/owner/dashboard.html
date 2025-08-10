@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Owner Dashboard</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mx-auto p-4">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-neon-cyan">My Cafés</h1>
+            <a th:href="@{/owner/cafes/new}" class="bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400">
+                Add New Café
+            </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div th:each="cafe : ${cafes}" class="bg-dark-card rounded-lg shadow-lg overflow-hidden">
+                <div class="p-6">
+                    <h2 class="text-xl font-bold mb-2" th:text="${cafe.name}">Cafe Name</h2>
+                    <p class="text-gray-400 mb-4" th:text="${cafe.location}">Cafe Location</p>
+                    <div class="mb-4">
+                        <p><strong>Total Devices:</strong> <span th:text="${#lists.size(cafe.devices)}"></span></p>
+                        <p><strong>Devices In Use:</strong> <span th:text="${cafe.devices.stream().filter(d -> d.status.name() == 'IN_USE').count()}"></span></p>
+                        <p><strong>Available:</strong> <span th:text="${cafe.devices.stream().filter(d -> d.status.name() == 'AVAILABLE').count()}"></span></p>
+                    </div>
+                    <a th:href="@{/owner/cafes/{id}(id=${cafe.id})}" class="text-neon-cyan hover:text-cyan-300">View Details</a>
+                     <a th:href="@{/owner/verify-qr}" class="ml-4 text-neon-blue hover:text-blue-400">Verify QR Code</a>
+                </div>
+            </div>
+        </div>
+        <div th:if="${cafes.isEmpty()}">
+            <p class="text-center text-gray-400">You haven't added any cafés yet.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Tournament Details</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mx-auto p-4">
+        <div class="bg-dark-card p-6 rounded-lg shadow-lg mb-6">
+            <h1 class="text-3xl font-bold text-neon-cyan mb-2" th:text="${tournament.name}">Tournament Name</h1>
+            <p class="text-gray-400">Hosted by: <strong th:text="${tournament.cafe.name}"></strong></p>
+            <p class="text-gray-400 mt-2"><strong>Schedule:</strong> <span th:text="${#temporals.format(tournament.schedule, 'dd-MM-yyyy HH:mm')}"></span></p>
+            <p class="text-gray-400 mt-2"><strong>Entry Fee:</strong> $<span th:text="${tournament.entryFee}"></span></p>
+            <div class="mt-4">
+                <h3 class="text-lg font-bold text-white">Description</h3>
+                <p class="text-gray-300" th:text="${tournament.description}"></p>
+            </div>
+            <div class="mt-4">
+                <h3 class="text-lg font-bold text-white">Rules</h3>
+                <p class="text-gray-300" th:text="${tournament.rules}"></p>
+            </div>
+             <div class="mt-4" th:if="${tournament.liveStreamUrl}">
+                <h3 class="text-lg font-bold text-white">Live Stream</h3>
+                <!-- Simple check for YouTube URLs to embed -->
+                <div th:if="${#strings.contains(tournament.liveStreamUrl, 'youtube.com') or #strings.contains(tournament.liveStreamUrl, 'youtu.be')}" class="aspect-w-16 aspect-h-9 mt-2">
+                    <iframe th:src="${#strings.replace(tournament.liveStreamUrl, 'watch?v=', 'embed/')}"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                </div>
+                <div th:unless="${#strings.contains(tournament.liveStreamUrl, 'youtube.com') or #strings.contains(tournament.liveStreamUrl, 'youtu.be')}">
+                     <a th:href="${tournament.liveStreamUrl}" target="_blank" class="text-neon-blue hover:text-blue-400" th:text="${tournament.liveStreamUrl}"></a>
+                </div>
+            </div>
+        </div>
+
+        <div sec:authorize="isAuthenticated()">
+             <a th:href="@{/tournaments/join/{id}(id=${tournament.id})}" class="w-full text-center bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400">
+                Join Tournament
+            </a>
+        </div>
+
+        <div class="mt-6">
+            <h2 class="text-2xl font-bold text-neon-cyan mb-4">Participants (<span th:text="${#lists.size(tournament.participants)}"></span>)</h2>
+            <ul class="bg-dark-card p-4 rounded-lg">
+                <li th:each="p : ${tournament.participants}" class="text-white" th:text="${p.user.username}"></li>
+                 <li th:if="${tournament.participants.isEmpty()}" class="text-gray-400">No one has joined yet.</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

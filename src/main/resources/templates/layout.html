@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Gaming Cafe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'neon-blue': '#00BFFF',
+                'neon-purple': '#A020F0',
+                'neon-cyan': '#00FFFF',
+                'dark-bg': '#1a1a1a',
+                'dark-card': '#2a2a2a',
+              }
+            }
+          }
+        }
+    </script>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="bg-dark-bg text-white">
+    <div layout:fragment="content">
+        <!-- Content will be inserted here -->
+    </div>
+</body>
+</html>

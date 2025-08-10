@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Book a Device</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mx-auto p-4">
+        <h1 class="text-3xl font-bold text-neon-cyan mb-6">Book <span th:text="${device.name}">Device Name</span></h1>
+        <div class="bg-dark-card p-8 rounded-lg shadow-lg w-full max-w-lg mx-auto">
+            <form th:action="@{/booking/new/{deviceId}(deviceId=${device.id})}" method="post">
+                <div class="mb-4">
+                    <p><strong>Café:</strong> <span th:text="${device.cafe.name}"></span></p>
+                    <p><strong>Device:</strong> <span th:text="${device.name}"></span></p>
+                    <p><strong>Type:</strong> <span th:text="${device.type}"></span></p>
+                </div>
+                <div class="mb-6">
+                    <label for="duration" class="block text-sm font-medium text-gray-300">Select Duration (in minutes)</label>
+                    <input type="number" id="duration" name="duration" min="30" step="30" value="60" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue" required>
+                </div>
+                <button type="submit" class="w-full bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neon-blue">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

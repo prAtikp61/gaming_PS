@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Café Details</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mx-auto p-4">
+        <div class="bg-dark-card p-6 rounded-lg shadow-lg mb-6">
+            <h1 class="text-3xl font-bold text-neon-cyan mb-2" th:text="${cafe.name}">Café Name</h1>
+            <p class="text-gray-400"><strong class="text-white">Location:</strong> <span th:text="${cafe.location}"></span></p>
+            <p class="text-gray-400 mt-2"><strong class="text-white">Description:</strong> <span th:text="${cafe.description}"></span></p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-neon-cyan mb-6">Available Devices</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div th:each="device : ${cafe.devices}" th:if="${device.status.name() == 'AVAILABLE'}"
+                 class="bg-dark-card rounded-lg shadow-lg p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl font-bold" th:text="${device.name}">Device Name</h3>
+                    <p class="text-gray-400" th:text="${device.type}">Device Type</p>
+                </div>
+                <div class="mt-4">
+                    <a th:href="@{/booking/new/{deviceId}(deviceId=${device.id})}"
+                       class="w-full text-center bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${cafe.devices.stream().noneMatch(d -> d.status.name() == 'AVAILABLE')}">
+            <p class="text-center text-gray-400">No devices are currently available at this café.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

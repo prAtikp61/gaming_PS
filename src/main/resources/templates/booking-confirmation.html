@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Booking Confirmation</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mx-auto p-4 text-center">
+        <h1 class="text-3xl font-bold text-neon-cyan mb-6">Booking Confirmed!</h1>
+        <div class="bg-dark-card p-8 rounded-lg shadow-lg w-full max-w-lg mx-auto">
+            <h2 class="text-xl font-bold mb-4">Your Booking Details</h2>
+            <p><strong>Device:</strong> <span th:text="${booking.device.name}"></span></p>
+            <p><strong>Café:</strong> <span th:text="${booking.device.cafe.name}"></span></p>
+            <p><strong>Start Time:</strong> <span th:text="${#temporals.format(booking.startTime, 'dd-MM-yyyy HH:mm')}"></span></p>
+            <p><strong>End Time:</strong> <span th:text="${#temporals.format(booking.endTime, 'dd-MM-yyyy HH:mm')}"></span></p>
+
+            <div class="mt-6">
+                <h3 class="text-lg font-bold">Scan this QR code at the café</h3>
+                <img th:src="@{${booking.qrCodePath}}" alt="QR Code" class="mx-auto mt-4"/>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

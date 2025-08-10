@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Café Details</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mx-auto p-4">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-neon-cyan" th:text="${cafe.name}">Café Name</h1>
+            <a th:href="@{/owner/cafes/{id}/edit(id=${cafe.id})}" class="text-neon-blue hover:text-blue-400">Edit Café</a>
+        </div>
+        <div class="bg-dark-card p-6 rounded-lg shadow-lg mb-6">
+            <p class="text-gray-400"><strong class="text-white">Location:</strong> <span th:text="${cafe.location}"></span></p>
+            <p class="text-gray-400"><strong class="text-white">Description:</strong> <span th:text="${cafe.description}"></span></p>
+        </div>
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-neon-cyan">Devices</h2>
+            <a th:href="@{/owner/cafes/{cafeId}/devices/new(cafeId=${cafe.id})}" class="bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400">
+                Add New Device
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div th:each="device : ${cafe.devices}" class="bg-dark-card rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold" th:text="${device.name}">Device Name</h3>
+                <p class="text-gray-400" th:text="${device.type}">Device Type</p>
+                <p class="mt-2">
+                    <span th:text="${device.status}"
+                          th:classappend="${device.status.name() == 'AVAILABLE'} ? 'text-green-400' : (${device.status.name() == 'IN_USE'} ? 'text-yellow-400' : 'text-red-400')">
+                        Status
+                    </span>
+                    <span th:if="${device.status.name() == 'IN_USE'}" class="ml-2 text-gray-400">
+                        (<span th:text="${device.getTimeRemainingInMinutes()}"></span> min left)
+                    </span>
+                </p>
+                <div class="mt-4">
+                    <a th:href="@{/owner/cafes/{cafeId}/devices/{deviceId}/edit(cafeId=${cafe.id}, deviceId=${device.id})}" class="text-neon-cyan hover:text-cyan-300">Edit</a>
+                </div>
+            </div>
+        </div>
+        <div th:if="${cafe.devices.isEmpty()}">
+            <p class="text-center text-gray-400">This café has no devices yet.</p>
+        </div>
+
+        <div class="mt-8">
+            <h2 class="text-2xl font-bold text-neon-cyan mb-6">Tournaments</h2>
+            <a th:href="@{/tournaments/new/{cafeId}(cafeId=${cafe.id})}" class="bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400">
+                Create New Tournament
+            </a>
+            <!-- List of tournaments for this cafe can be added here -->
+        </div>
+    </div>
+</div>
+</body>
+</html>

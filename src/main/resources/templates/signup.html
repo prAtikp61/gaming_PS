@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Sign Up</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="bg-dark-card p-8 rounded-lg shadow-lg w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-6 text-center text-neon-cyan">Create an Account</h2>
+            <form th:action="@{/signup}" th:object="${user}" method="post">
+                <div class="mb-4">
+                    <label for="username" class="block text-sm font-medium text-gray-300">Username</label>
+                    <input type="text" id="username" th:field="*{username}" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue" required>
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
+                    <input type="email" id="email" th:field="*{email}" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue" required>
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="block text-sm font-medium text-gray-300">Password</label>
+                    <input type="password" id="password" th:field="*{password}" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue" required>
+                </div>
+                <div class="mb-6">
+                    <label for="role" class="block text-sm font-medium text-gray-300">Role</label>
+                    <select id="role" th:field="*{role}" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue" required>
+                        <option th:each="roleValue : ${T(com.example.gamingcafe.model.Role).values()}"
+                                th:value="${roleValue}" th:text="${roleValue.name()}"></option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neon-blue">
+                    Sign Up
+                </button>
+            </form>
+            <p class="mt-6 text-center text-sm text-gray-400">
+                Already have an account? <a th:href="@{/login}" class="font-medium text-neon-cyan hover:text-cyan-300">Log in</a>
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

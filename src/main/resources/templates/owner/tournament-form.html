@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Manage Tournament</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mx-auto p-4">
+        <h1 class="text-3xl font-bold text-neon-cyan mb-6" th:text="${tournament.id == null} ? 'Create New Tournament' : 'Edit Tournament'">Manage Tournament</h1>
+        <form th:action="@{/tournaments/new/{cafeId}(cafeId=${cafeId})}" th:object="${tournament}" method="post" class="bg-dark-card p-8 rounded-lg shadow-lg w-full max-w-lg mx-auto">
+            <div class="mb-4">
+                <label for="name" class="block text-sm font-medium text-gray-300">Tournament Name</label>
+                <input type="text" id="name" th:field="*{name}" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue" required>
+            </div>
+            <div class="mb-4">
+                <label for="description" class="block text-sm font-medium text-gray-300">Description</label>
+                <textarea id="description" th:field="*{description}" rows="3" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue"></textarea>
+            </div>
+            <div class="mb-4">
+                <label for="rules" class="block text-sm font-medium text-gray-300">Rules</label>
+                <textarea id="rules" th:field="*{rules}" rows="3" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue"></textarea>
+            </div>
+            <div class="mb-4">
+                <label for="schedule" class="block text-sm font-medium text-gray-300">Schedule</label>
+                <input type="datetime-local" id="schedule" th:field="*{schedule}" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue" required>
+            </div>
+            <div class="mb-4">
+                <label for="entryFee" class="block text-sm font-medium text-gray-300">Entry Fee</label>
+                <input type="number" id="entryFee" th:field="*{entryFee}" step="0.01" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue">
+            </div>
+            <div class="mb-6">
+                <label for="liveStreamUrl" class="block text-sm font-medium text-gray-300">Live Stream URL</label>
+                <input type="url" id="liveStreamUrl" th:field="*{liveStreamUrl}" class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-neon-blue focus:border-neon-blue">
+            </div>
+            <button type="submit" class="w-full bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400">
+                Save Tournament
+            </button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

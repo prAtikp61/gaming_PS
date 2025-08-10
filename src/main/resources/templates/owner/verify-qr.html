@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Verify QR Code</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="container mx-auto p-4">
+        <h1 class="text-3xl font-bold text-neon-cyan mb-6">Verify Booking QR Code</h1>
+        <div class="bg-dark-card p-8 rounded-lg shadow-lg w-full max-w-lg mx-auto">
+            <form th:action="@{/owner/verify-qr}" method="post" enctype="multipart/form-data">
+                <div class="mb-6">
+                    <label for="qrCodeFile" class="block text-sm font-medium text-gray-300">Upload QR Code Image</label>
+                    <input type="file" id="qrCodeFile" name="qrCodeFile" accept="image/*" class="mt-1 block w-full text-gray-300">
+                </div>
+                <button type="submit" class="w-full bg-neon-blue text-white py-2 px-4 rounded-md hover:bg-blue-400">
+                    Verify
+                </button>
+            </form>
+
+            <div th:if="${decodedText}" class="mt-6 p-4 bg-gray-800 rounded">
+                <h2 class="text-lg font-bold text-green-400">QR Code Verified</h2>
+                <pre class="text-white" th:text="${decodedText}"></pre>
+            </div>
+
+            <div th:if="${error}" class="mt-6 p-4 bg-red-900 rounded">
+                <h2 class="text-lg font-bold text-red-400">Error</h2>
+                <p class="text-white" th:text="${error}"></p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
